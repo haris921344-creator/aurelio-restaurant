@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELIO — Luxury Italian Fine Dining</title>
+<meta name="description" content="Aurelio — Michelin-starred Italian fine dining in Florence since 1987. Reserve a table, explore our seasonal menu, and discover four generations of wood-fired craft.">
+<meta name="theme-color" content="#0B0B0B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="AURELIO — Luxury Italian Fine Dining">
+<meta property="og:description" content="Michelin-starred Italian fine dining in Florence since 1987. Four generations, one wood-fired oven, zero compromise.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop">
+<meta property="og:url" content="https://www.aurelio-ristorante.com">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AURELIO — Luxury Italian Fine Dining">
+<meta name="twitter:description" content="Michelin-starred Italian fine dining in Florence since 1987.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop">
+
+<!-- Favicon (gold "A" monogram, inline SVG — no extra asset file needed) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0B0B'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' fill='%23C8A86B' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Skip link for keyboard users -->
+<a href="#hero" class="skip-link">Skip to content</a>
+
+<!-- ============ NOISE / GRAIN OVERLAY ============ -->
+<div class="noise-overlay"></div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress"><div class="scroll-progress-fill"></div></div>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-noise"></div>
+  <svg class="loader-mark" viewBox="0 0 200 200">
+    <circle class="loader-ring" cx="100" cy="100" r="86"/>
+    <text x="100" y="112" text-anchor="middle" class="loader-letter">A</text>
+  </svg>
+  <div class="loader-word">
+    <span>A</span><span>U</span><span>R</span><span>E</span><span>L</span><span>I</span><span>O</span>
+  </div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
+    <i class="fa-solid fa-volume-xmark"></i>
+  </button>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#hero" class="logo">AURELIO</a>
+    <nav class="main-nav">
+      <a href="#story">Story</a>
+      <a href="#dishes">Dishes</a>
+      <a href="#chef">Chef</a>
+      <a href="#wine">Cellar</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="icon-btn" id="wishlistToggle" aria-label="Wishlist"><span class="badge" id="wishlistBadge">0</span><i class="fa-regular fa-heart"></i></button>
+      <button class="icon-btn" id="cartToggle" aria-label="Cart"><span class="badge" id="cartBadge">0</span><i class="fa-solid fa-bag-shopping"></i></button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a href="#reserve" class="btn btn-gold btn-sm">Reserve</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#story">01 — Story</a>
+    <a href="#dishes">02 — Dishes</a>
+    <a href="#chef">03 — Chef</a>
+    <a href="#wine">04 — Cellar</a>
+    <a href="#menu">05 — Menu</a>
+    <a href="#gallery">06 — Gallery</a>
+    <a href="#contact">07 — Contact</a>
+  </nav>
+  <a href="#reserve" class="btn btn-gold">Reserve a Table</a>
+</div>
+
+<!-- ============ SEARCH OVERLAY ============ -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="close-btn" id="searchClose"><i class="fa-solid fa-xmark"></i></button>
+  <div class="search-inner">
+    <span class="eyebrow">Search the menu</span>
+    <input type="text" id="searchInput" placeholder="Truffle, Burrata, Barolo…" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ============ NEWSLETTER POPUP ============ -->
+<div class="newsletter-popup" id="newsletterPopup">
+  <button class="close-btn" id="newsletterClose"><i class="fa-solid fa-xmark"></i></button>
+  <span class="eyebrow">La Tavola</span>
+  <h3>Join our table.</h3>
+  <p>Seasonal menus, cellar releases, and quiet openings — sent rarely, written properly.</p>
+  <form id="newsletterForm">
+    <input type="email" placeholder="Your email" required>
+    <button type="submit" class="btn btn-gold btn-sm">Subscribe</button>
+  </form>
+</div>
+
+<!-- ============ WISHLIST DRAWER ============ -->
+<div class="cart-overlay" id="wishlistOverlay"></div>
+<aside class="cart-drawer wishlist-drawer" id="wishlistDrawer">
+  <div class="cart-head">
+    <h3>Your Wishlist</h3>
+    <button class="close-btn" id="wishlistClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="wishlistItems"></div>
+</aside>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Order</h3>
+    <button class="close-btn" id="cartClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-coupon">
+      <input type="text" id="couponInput" placeholder="Coupon code">
+      <button id="applyCoupon">Apply</button>
+    </div>
+    <div class="cart-delivery">
+      <label><input type="radio" name="delivery" value="dinein" checked> Dine In</label>
+      <label><input type="radio" name="delivery" value="delivery"> Delivery</label>
+      <label><input type="radio" name="delivery" value="pickup"> Pickup</label>
+    </div>
+    <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="cart-row"><span>Tax (8%)</span><span id="cartTax">$0.00</span></div>
+    <div class="cart-row discount-row" id="discountRow" style="display:none"><span>Discount</span><span id="cartDiscount">-$0.00</span></div>
+    <div class="cart-row cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn btn-gold btn-block" id="checkoutBtn"><i class="fa-brands fa-whatsapp"></i> Checkout via WhatsApp</button>
+  </div>
+</aside>
+
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-image" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1800&auto=format&fit=crop')"></div>
+    <div class="hero-gradient"></div>
+  </div>
+
+  <div class="light-leak light-leak-1"></div>
+  <div class="light-leak light-leak-2"></div>
+  <div class="floating-particles" id="particles"></div>
+
+  <div class="hero-float hero-float-1" data-speed="0.6"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=500&auto=format&fit=crop" alt=""></div>
+  <div class="hero-float hero-float-2" data-speed="0.9"><img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?q=80&w=500&auto=format&fit=crop" alt=""></div>
+  <div class="hero-float hero-float-3" data-speed="0.4"><img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?q=80&w=500&auto=format&fit=crop" alt=""></div>
+  <div class="hero-float hero-float-4" data-speed="0.7"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=500&auto=format&fit=crop" alt=""></div>
+  <div class="hero-float hero-float-5" data-speed="0.5"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=500&auto=format&fit=crop" alt=""></div>
+
+  <svg class="olive-branch olive-branch-left" viewBox="0 0 200 400"><path d="M100 10 Q60 100 100 200 Q140 300 100 390" stroke="#8a9a5b" stroke-width="2" fill="none"/></svg>
+  <svg class="olive-branch olive-branch-right" viewBox="0 0 200 400"><path d="M100 10 Q140 100 100 200 Q60 300 100 390" stroke="#8a9a5b" stroke-width="2" fill="none"/></svg>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow" data-reveal>Est. 1987 — Milano, Rooted in Firenze</span>
+    <h1 class="hero-title">
+      <span class="line" data-reveal>The Art of</span>
+      <span class="line hero-title-italic" data-reveal>Slow Italian</span>
+      <span class="line" data-reveal>Craft.</span>
+    </h1>
+    <p class="hero-sub" data-reveal>Where fire, patience, and forty years of recipe carry every plate to the table — one course, one story, one evening at a time.</p>
+
+    <div class="hero-actions" data-reveal>
+      <a href="#reserve" class="btn btn-gold magnetic">Reserve a Table</a>
+      <a href="#menu" class="btn btn-outline magnetic">View Menu <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="hero-stats" data-reveal>
+      <div class="stat"><span class="stat-num" data-count="37">0</span><span class="stat-label">Years of Craft</span></div>
+      <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Michelin Stars</span></div>
+      <div class="stat"><span class="stat-num" data-count="128">0</span><span class="stat-label">Wine Labels</span></div>
+      <div class="stat"><span class="stat-num" data-count="52">0</span><span class="stat-label">Awards Won</span></div>
+    </div>
+  </div>
+
+  <div class="glass-card hero-glass">
+    <i class="fa-solid fa-quote-left"></i>
+    <p>"Aurelio doesn't serve dinner. It stages a memory."</p>
+    <span>— La Cucina Italiana</span>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ============ 2. IMAGE COLLAGE ============ -->
+<section class="collage" id="collage">
+  <div class="collage-grid">
+    <div class="collage-item ci-1" data-speed="0.2"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-2" data-speed="0.4"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-3" data-speed="0.15"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-4" data-speed="0.3"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-5" data-speed="0.25"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-6" data-speed="0.35"><img src="https://images.unsplash.com/photo-1600335895229-6e75511892c8?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-7" data-speed="0.2"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <div class="collage-item ci-8" data-speed="0.3"><img src="https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?q=80&w=900&auto=format&fit=crop" alt="Dish"></div>
+    <h2 class="collage-title">Every Plate<br>a Composition</h2>
+  </div>
+</section>
+
+<!-- ============ 3. STORY ============ -->
+<section class="story" id="story">
+  <div class="story-inner">
+    <div class="story-text">
+      <span class="eyebrow" data-reveal>The Story</span>
+      <h2 class="story-heading" data-reveal>Four Generations.<br>One Wood-Fired Oven.<br><em>Zero Compromise.</em></h2>
+      <p data-reveal>Aurelio began in 1987 above a Milanese trattoria, where Nonna Elisa taught her son the weight of good flour in the palm of a hand. Today the same oven — relaid brick by brick in three cities — still anchors every kitchen we open.</p>
+      <p data-reveal>We import nothing we haven't tasted at the source. We plate nothing we wouldn't serve family. This is not fusion. This is not trend. This is Italy, unhurried.</p>
+      <a href="#chef" class="link-underline" data-reveal>Meet the Chef <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="story-visual">
+      <div class="story-img story-img-1" data-speed="0.15"><img src="https://images.unsplash.com/photo-1556910633-5099dc3971e8?q=80&w=1000&auto=format&fit=crop" alt=""></div>
+      <div class="story-img story-img-2" data-speed="0.3"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=800&auto=format&fit=crop" alt=""></div>
+      <div class="story-num">01987</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. INGREDIENTS ============ -->
+<section class="ingredients" id="ingredients">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Sourced with Obsession</span>
+    <h2 data-reveal>Five Ingredients We<br>Refuse to Compromise On</h2>
+  </div>
+  <div class="ingredients-grid">
+    <div class="ing-card" data-reveal>
+      <div class="ing-img"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=800&auto=format&fit=crop" alt="Olive Oil"></div>
+      <span class="ing-num">01</span>
+      <h3>Frantoio Olive Oil</h3>
+      <p>Cold-pressed within hours of harvest, from a single Tuscan grove.</p>
+    </div>
+    <div class="ing-card" data-reveal>
+      <div class="ing-img"><img src="https://images.unsplash.com/photo-1607532941433-304659e8198a?q=80&w=800&auto=format&fit=crop" alt="Truffle"></div>
+      <span class="ing-num">02</span>
+      <h3>Alba White Truffle</h3>
+      <p>Flown in weekly during season, shaved tableside, never frozen.</p>
+    </div>
+    <div class="ing-card" data-reveal>
+      <div class="ing-img"><img src="https://images.unsplash.com/photo-1618164436241-4473940d1f5c?q=80&w=800&auto=format&fit=crop" alt="Basil"></div>
+      <span class="ing-num">03</span>
+      <h3>Genovese Basil</h3>
+      <p>Grown on our rooftop, cut minutes before it meets the mortar.</p>
+    </div>
+    <div class="ing-card" data-reveal>
+      <div class="ing-img"><img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?q=80&w=800&auto=format&fit=crop" alt="Cheese"></div>
+      <span class="ing-num">04</span>
+      <h3>Aged Parmigiano</h3>
+      <p>36-month wheels, sourced from a third-generation Emilia dairy.</p>
+    </div>
+    <div class="ing-card" data-reveal>
+      <div class="ing-img"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800&auto=format&fit=crop" alt="Wine"></div>
+      <span class="ing-num">05</span>
+      <h3>Barolo Reserve</h3>
+      <p>Cellared a decade before it's poured, from one family estate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SIGNATURE DISHES ============ -->
+<section class="dishes" id="dishes">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Signature</span>
+    <h2 data-reveal>Dishes We're<br>Known For</h2>
+  </div>
+  <div class="dishes-grid">
+    <article class="dish-card" data-reveal data-name="Tartufo Nero Risotto" data-price="42" data-id="d1">
+      <div class="dish-img"><img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?q=80&w=900&auto=format&fit=crop" alt=""></div>
+      <button class="dish-fav" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+      <div class="dish-info">
+        <h3>Tartufo Nero Risotto</h3>
+        <p>Carnaroli rice, black truffle, 36-month parmigiano</p>
+        <div class="dish-foot"><span class="price">$42</span><button class="add-btn">Add <i class="fa-solid fa-plus"></i></button></div>
+      </div>
+    </article>
+    <article class="dish-card" data-reveal data-name="Burrata Pugliese" data-price="24" data-id="d2">
+      <div class="dish-img"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=900&auto=format&fit=crop" alt=""></div>
+      <button class="dish-fav" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+      <div class="dish-info">
+        <h3>Burrata Pugliese</h3>
+        <p>Heirloom tomato, basil oil, aged balsamic</p>
+        <div class="dish-foot"><span class="price">$24</span><button class="add-btn">Add <i class="fa-solid fa-plus"></i></button></div>
+      </div>
+    </article>
+    <article class="dish-card" data-reveal data-name="Osso Buco alla Milanese" data-price="58" data-id="d3">
+      <div class="dish-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop" alt=""></div>
+      <button class="dish-fav" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+      <div class="dish-info">
+        <h3>Osso Buco alla Milanese</h3>
+        <p>Braised veal shank, saffron risotto, gremolata</p>
+        <div class="dish-foot"><span class="price">$58</span><button class="add-btn">Add <i class="fa-solid fa-plus"></i></button></div>
+      </div>
+    </article>
+    <article class="dish-card" data-reveal data-name="Branzino al Sale" data-price="46" data-id="d4">
+      <div class="dish-img"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=900&auto=format&fit=crop" alt=""></div>
+      <button class="dish-fav" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+      <div class="dish-info">
+        <h3>Branzino al Sale</h3>
+        <p>Salt-crusted sea bass, cracked tableside, citrus oil</p>
+        <div class="dish-foot"><span class="price">$46</span><button class="add-btn">Add <i class="fa-solid fa-plus"></i></button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 6. CHEF ============ -->
+<section class="chef" id="chef">
+  <div class="chef-inner">
+    <div class="chef-gallery">
+      <div class="chef-img chef-img-main"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=900&auto=format&fit=crop" alt="Chef"></div>
+      <div class="chef-img chef-img-sm-1"><img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=500&auto=format&fit=crop" alt=""></div>
+      <div class="chef-img chef-img-sm-2"><img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?q=80&w=500&auto=format&fit=crop" alt=""></div>
+    </div>
+    <div class="chef-text">
+      <span class="eyebrow" data-reveal>Executive Chef</span>
+      <h2 data-reveal>Aurelio Bianchi</h2>
+      <p class="chef-quote" data-reveal>"I don't cook to impress. I cook so you remember your grandmother's kitchen — even if she was never Italian."</p>
+      <div class="chef-stats">
+        <div><strong>3</strong><span>Michelin Stars</span></div>
+        <div><strong>28</strong><span>Years Trained</span></div>
+        <div><strong>52</strong><span>Awards</span></div>
+      </div>
+      <a href="#reserve" class="link-underline" data-reveal>Dine with Aurelio <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TIMELINE ============ -->
+<section class="timeline" id="timeline">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Since 1987</span>
+    <h2 data-reveal>A Journey, Plated</h2>
+  </div>
+  <div class="timeline-track">
+    <div class="timeline-line"></div>
+    <div class="timeline-item" data-reveal>
+      <span class="tl-year">1987</span>
+      <div class="tl-dot"></div>
+      <p>A single wood oven opens above a Milan trattoria.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="tl-year">1996</span>
+      <div class="tl-dot"></div>
+      <p>First Michelin star, awarded within a decade of opening.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="tl-year">2004</span>
+      <div class="tl-dot"></div>
+      <p>The Firenze cellar is carved — 12,000 bottles, hand-catalogued.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="tl-year">2015</span>
+      <div class="tl-dot"></div>
+      <p>Third Michelin star. Aurelio becomes a name, not just a place.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="tl-year">2024</span>
+      <div class="tl-dot"></div>
+      <p>Aurelio opens its doors abroad for the very first time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. WINE COLLECTION ============ -->
+<section class="wine" id="wine">
+  <div class="section-head light">
+    <span class="eyebrow" data-reveal>The Cellar</span>
+    <h2 data-reveal>128 Labels.<br>One Obsession.</h2>
+  </div>
+  <div class="wine-scroll" id="wineScroll">
+    <div class="wine-track" id="wineTrack">
+      <div class="wine-card"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=500&auto=format&fit=crop" alt=""><h4>Barolo Riserva</h4><span>Piedmont, 2012</span></div>
+      <div class="wine-card"><img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?q=80&w=500&auto=format&fit=crop" alt=""><h4>Brunello di Montalcino</h4><span>Tuscany, 2015</span></div>
+      <div class="wine-card"><img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?q=80&w=500&auto=format&fit=crop" alt=""><h4>Amarone della Valpolicella</h4><span>Veneto, 2011</span></div>
+      <div class="wine-card"><img src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?q=80&w=500&auto=format&fit=crop" alt=""><h4>Chianti Classico Gran Selezione</h4><span>Tuscany, 2017</span></div>
+      <div class="wine-card"><img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=500&auto=format&fit=crop" alt=""><h4>Sassicaia</h4><span>Bolgheri, 2013</span></div>
+      <div class="wine-card"><img src="https://images.unsplash.com/photo-1600788907416-456578634209?q=80&w=500&auto=format&fit=crop" alt=""><h4>Prosecco Superiore</h4><span>Veneto, 2021</span></div>
+    </div>
+  </div>
+  <p class="wine-hint"><i class="fa-solid fa-arrows-left-right"></i> Drag to explore the cellar</p>
+</section>
+
+<!-- ============ 9. VIDEO EXPERIENCE ============ -->
+<section class="video-exp" id="videoExp">
+  <div class="video-exp-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1800&auto=format&fit=crop')"></div>
+  <div class="video-exp-overlay"></div>
+  <button class="video-play-btn" id="videoPlayBtn"><i class="fa-solid fa-play"></i></button>
+  <div class="video-exp-text">
+    <span class="eyebrow" data-reveal>Behind the Pass</span>
+    <h2 data-reveal>Watch the Kitchen Breathe</h2>
+  </div>
+  <div class="video-controls">
+    <button id="videoMute"><i class="fa-solid fa-volume-xmark"></i></button>
+    <div class="video-bar"><div class="video-bar-fill"></div></div>
+    <button id="videoExpand"><i class="fa-solid fa-expand"></i></button>
+  </div>
+</section>
+
+<!-- ============ 10. MENU ============ -->
+<section class="menu-section" id="menu">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Full Menu</span>
+    <h2 data-reveal>Every Course,<br>Considered</h2>
+  </div>
+
+  <div class="menu-controls">
+    <div class="menu-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="menuSearch" placeholder="Search dishes…">
+    </div>
+    <div class="menu-pills" id="menuPills">
+      <button class="pill active" data-cat="all">All</button>
+      <button class="pill" data-cat="antipasti">Antipasti</button>
+      <button class="pill" data-cat="pasta">Pasta</button>
+      <button class="pill" data-cat="mains">Mains</button>
+      <button class="pill" data-cat="pizza">Pizza</button>
+      <button class="pill" data-cat="dolci">Dolci</button>
+    </div>
+    <select id="menuSort">
+      <option value="default">Sort: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name">Name: A–Z</option>
+    </select>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ============ 11. STATISTICS BAND ============ -->
+<section class="stats-band">
+  <div class="stats-band-inner">
+    <div class="sb-item" data-reveal><span class="stat-num" data-count="97">0</span>%<p>Guests who return within a year</p></div>
+    <div class="sb-item" data-reveal><span class="stat-num" data-count="4">0</span><p>Cities, one standard of craft</p></div>
+    <div class="sb-item" data-reveal><span class="stat-num" data-count="184">0</span><p>Covers served nightly, at peak</p></div>
+    <div class="sb-item" data-reveal><span class="stat-num" data-count="15">0</span>k<p>Bottles resting in the cellar</p></div>
+  </div>
+</section>
+
+<!-- ============ 12. TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Guest Words</span>
+    <h2 data-reveal>What the Table Says</h2>
+  </div>
+  <div class="testi-slider" id="testiSlider">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"The osso buco alone justified the flight. Everything after was a gift."</p>
+        <div class="testi-person"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt=""><div><strong>Elena Marchetti</strong><span>Rome</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"I've eaten at Aurelio four times this year. I will eat there a fifth."</p>
+        <div class="testi-person"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop" alt=""><div><strong>James Whitfield</strong><span>London</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Service that anticipates. Wine pairing that educates. A rare, full evening."</p>
+        <div class="testi-person"><img src="https://images.unsplash.com/photo-1546961329-78bef0414d7c?q=80&w=200&auto=format&fit=crop" alt=""><div><strong>Sophia Lindqvist</strong><span>Stockholm</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"The truffle risotto is a religious experience. Book two months out — it's worth it."</p>
+        <div class="testi-person"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" alt=""><div><strong>Marco Dellucci</strong><span>Milan</span></div></div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button id="testiPrev"><i class="fa-solid fa-arrow-left"></i></button>
+      <button id="testiNext"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. AWARDS ============ -->
+<section class="awards" id="awards">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Recognition</span>
+    <h2 data-reveal>Awards & Honors</h2>
+  </div>
+  <div class="awards-grid">
+    <div class="award-card" data-reveal><i class="fa-solid fa-star"></i><h4>Three Michelin Stars</h4><span>2015 — Present</span></div>
+    <div class="award-card" data-reveal><i class="fa-solid fa-award"></i><h4>World's 50 Best Restaurants</h4><span>Ranked #7, 2023</span></div>
+    <div class="award-card" data-reveal><i class="fa-solid fa-wine-glass"></i><h4>Wine Spectator Grand Award</h4><span>2019 — Present</span></div>
+    <div class="award-card" data-reveal><i class="fa-solid fa-utensils"></i><h4>James Beard Foundation Honor</h4><span>Outstanding Restaurant, 2021</span></div>
+    <div class="award-card" data-reveal><i class="fa-solid fa-crown"></i><h4>La Cucina Italiana Gold</h4><span>Best Fine Dining, 2022</span></div>
+    <div class="award-card" data-reveal><i class="fa-solid fa-gem"></i><h4>Condé Nast Traveler</h4><span>Editor's Choice, 2024</span></div>
+  </div>
+</section>
+
+<!-- ============ 14. GALLERY (MASONRY) ============ -->
+<section class="gallery" id="gallery">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>In Frame</span>
+    <h2 data-reveal>The Gallery</h2>
+  </div>
+  <div class="masonry" id="masonry"></div>
+</section>
+
+<!-- ============ 15. INSTAGRAM ============ -->
+<section class="instagram" id="instagram">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>@aurelio.ristorante</span>
+    <h2 data-reveal>Follow the Table</h2>
+  </div>
+  <div class="insta-grid" id="instaGrid"></div>
+</section>
+
+<!-- ============ 16. FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="section-head">
+    <span class="eyebrow" data-reveal>Good to Know</span>
+    <h2 data-reveal>Frequently Asked</h2>
+  </div>
+  <div class="faq-list" id="faqList">
+    <div class="faq-item">
+      <button class="faq-q">Do you accommodate dietary restrictions? <i class="fa-solid fa-plus"></i></button>
+      <div class="faq-a"><p>Yes — please note allergies and preferences at booking. Our kitchen builds a parallel tasting menu for most restrictions, including vegetarian, gluten-free, and shellfish-free.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What is your dress code? <i class="fa-solid fa-plus"></i></button>
+      <div class="faq-a"><p>Smart elegant. Jackets are welcomed but not required for gentlemen; we ask guests to avoid sportswear and beachwear.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How far in advance should I reserve? <i class="fa-solid fa-plus"></i></button>
+      <div class="faq-a"><p>Weekend tables are typically booked 3–4 weeks out. Weeknights and the chef's counter often have shorter notice — call and ask.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is there a corkage policy? <i class="fa-solid fa-plus"></i></button>
+      <div class="faq-a"><p>We welcome up to two personal bottles per table at $65 corkage each, waived for verified vintage releases pre-approved by our sommelier.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you host private events? <i class="fa-solid fa-plus"></i></button>
+      <div class="faq-a"><p>Our upstairs Botte room seats up to 18 for private dinners, tastings, and celebrations — reach out via the contact form below.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. RESERVATION ============ -->
+<section class="reserve" id="reserve">
+  <div class="reserve-bg" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1800&auto=format&fit=crop')"></div>
+  <div class="reserve-inner">
+    <span class="eyebrow" data-reveal>Reserve</span>
+    <h2 data-reveal>Request Your Table</h2>
+    <form class="reserve-form" id="reserveForm">
+      <div class="form-row">
+        <div class="form-field"><label>Name</label><input type="text" required placeholder="Full name"></div>
+        <div class="form-field"><label>Phone</label><input type="tel" required placeholder="+1 (000) 000-0000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Date</label><input type="date" required></div>
+        <div class="form-field"><label>Time</label><input type="time" required></div>
+        <div class="form-field"><label>Guests</label>
+          <select><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option></select>
+        </div>
+      </div>
+      <div class="form-field"><label>Occasion (optional)</label><input type="text" placeholder="Anniversary, birthday, business…"></div>
+      <button type="submit" class="btn btn-gold btn-block">Confirm Request</button>
+      <p class="form-note">This is a request, not a guarantee — our host will call to confirm within 24 hours.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 18. CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <span class="eyebrow" data-reveal>Visit</span>
+      <h2 data-reveal>Find Us at<br>the Table</h2>
+      <div class="contact-detail"><i class="fa-solid fa-location-dot"></i><p>14 Via dei Calzaiuoli<br>Firenze, Toscana 50122</p></div>
+      <div class="contact-detail"><i class="fa-solid fa-phone"></i><p>+39 055 123 4567</p></div>
+      <div class="contact-detail"><i class="fa-solid fa-envelope"></i><p>tavolo@aurelio-ristorante.com</p></div>
+      <div class="contact-detail"><i class="fa-solid fa-clock"></i><p>Tue – Sun, 6:00 PM – 11:30 PM<br>Closed Mondays</p></div>
+      <div class="social-row">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-tripadvisor"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="contact-map">
+      <div class="map-placeholder">
+        <img src="https://images.unsplash.com/photo-1543832923-44667a44c804?q=80&w=1200&auto=format&fit=crop" alt="Map of Florence">
+        <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 19. FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-marquee">
+    <div class="marquee-track">
+      <span>AURELIO&nbsp;&nbsp;•&nbsp;&nbsp;RESERVE YOUR TABLE&nbsp;&nbsp;•&nbsp;&nbsp;AURELIO&nbsp;&nbsp;•&nbsp;&nbsp;RESERVE YOUR TABLE&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+      <span>AURELIO&nbsp;&nbsp;•&nbsp;&nbsp;RESERVE YOUR TABLE&nbsp;&nbsp;•&nbsp;&nbsp;AURELIO&nbsp;&nbsp;•&nbsp;&nbsp;RESERVE YOUR TABLE&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="footer-col footer-brand">
+      <h3>AURELIO</h3>
+      <p>Luxury Italian fine dining, rooted in Florence since 1987.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#wine">Cellar</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <a href="#reserve">Reservations</a>
+      <a href="#contact">Directions</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">Private Events</a>
+    </div>
+    <div class="footer-col footer-newsletter">
+      <h4>Stay in Touch</h4>
+      <form>
+        <input type="email" placeholder="Your email">
+        <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Aurelio Ristorante. All rights reserved.</span>
+    <span>Firenze · Milano · London · New York</span>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<a href="https://wa.me/390551234567" class="float-btn float-whatsapp" id="floatWhatsapp" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="#reserve" class="float-btn float-reserve" id="floatReserve" aria-label="Reserve"><i class="fa-solid fa-calendar-check"></i></a>
+<button class="float-btn float-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
